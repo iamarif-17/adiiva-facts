@@ -1,0 +1,5 @@
+httpx
+openai
+fastapi
+uvicorn
+psycopg[binary,pool]
