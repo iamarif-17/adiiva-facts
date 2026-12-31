@@ -33,7 +33,7 @@ def load(db, path):
         if db.execute("SELECT 1 FROM facts WHERE topic_id=%s AND similarity(fact,%s)>0.6", [tid, r["fact"]]).fetchone():
             dup += 1
             continue
-        db.execute("INSERT INTO facts(topic_id,fact,score,audit) VALUES(%s,%s,%s,%s)", [tid, r["fact"], r["score"], line])
+        db.execute("INSERT INTO facts(topic_id,fact,score,min_age,caution,audit) VALUES(%s,%s,%s,%s,%s,%s)", [tid, r["fact"], r["score"], r.get("min_age", 9), r.get("caution", True), line])
         added += 1
     print(path, "added", added, "duplicates", dup)
 
