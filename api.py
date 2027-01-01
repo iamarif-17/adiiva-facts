@@ -56,7 +56,9 @@ def pull(fact_id: int, reason: str, x_admin_token: str = Header("")):
     return {"pulled": fact_id}
 
 @app.post("/generate")
-def generate(topic: str):
+def generate(topic: str, x_admin_token: str = Header("")):
+    if not os.getenv("ADMIN_TOKEN") or x_admin_token != os.environ["ADMIN_TOKEN"]:
+        raise HTTPException(401)
     import json, tempfile
     from pipeline import run
     from catalogue import load
