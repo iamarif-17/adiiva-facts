@@ -14,6 +14,7 @@ CHECKS = ["true", "safe", "fun", "age", "clear", "neutral"]
 GEN = """Write up to 25 fun facts for children aged 6-12 about "{title}".
 Use ONLY the source text. Each fact: one sentence, max 140 characters, names its subject.
 Use simple words. No exclamation marks.
+If an animal or plant is extinct, the fact must say it lived long ago.
 If the subject is made up, say so in each fact, e.g. "In films, ...".
 Rewrite in words a 6 year old knows, e.g. "squeeze" not "deform", "crabs" not "crustaceans".
 Pick only surprising things: odd body parts, records, tricks. Skip what most children know.
@@ -36,6 +37,7 @@ If unsure, fail it. score is 1-10 for how fun it is.
 Return JSON: {{"results":[{{"id":0,"fail":[],"score":7,"reason":"","min_age":6,"caution":false}}]}}
 "fail" lists failed check names, [] if all pass. "reason" is under 8 words, only for failures.
 min_age is 6 or 9: the youngest reader who would understand it. caution is true if it mentions venom, poison, weapons, death or danger.
+Also fail "clear" if the fact is about something extinct but reads as if it is alive today.
 ITEMS:
 {items}"""
 
