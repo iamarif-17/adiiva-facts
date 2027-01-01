@@ -1,0 +1,56 @@
+# Verified fun facts: design note
+
+## Diagram
+
+```mermaid
+flowchart LR
+  T[Topic] --> W[Wikipedia page] --> G[Model writes candidates with quotes]
+  G --> C[Code checks: length, quote, repeats] --> J[Judge model: six checks]
+  J --> DB[(Postgres: topics, aliases, facts, seen)]
+  R[Reader] --> A[FastAPI /facts] --> DB
+  A -. unknown topic .-> Q[wanted list]
+  P[Pull a wrong fact] --> DB
+```
+
+## Choices
+- Wikipedia as the only source: free, and every fact carries a quote.
+- Free code checks run before the paid judge call.
+- No model call during a fetch, so fetch time depends only on the database.
+- Trigram matching handles misspellings. Unknown topics return empty at once.
+- Pulled facts stay stored with a reason, so they can be audited and not added again.
+
+## Ballast and Drift
+- **Cheap judge:** lowers cost, but let some hard words through.
+- **Quote evidence:** auditable, but "supported by Wikipedia" is not proof of truth.
+- **Postgres only:** simple for a prototype. At 2,000 fetches a second it needs help.
+- **Word-level repeat check:** free, but misses the same fact in other words.
+- **Model judging a model:** my evaluation is measured, but its referee can be wrong too.
+
+## Scaling (planned, not built)
+- Cache each topic's ranked fact ids in Redis.
+- Keep reader history as one bitmap per reader and topic, not one row per fact.
+- Pulling a fact updates Postgres and clears that topic's cache.
+- Embeddings (pgvector) within a topic for repeats and synonyms.
+- A queue and workers for generation. 100,000 kept facts a day is about 1.2 a second.
+
+## Monthly cost at scale (rough, not quoted prices)
+| Item | Estimate |
+|---|---|
+| Generation, 3M kept facts x [MEASURED cost per 1,000] | [fill] |
+| Postgres with a replica, about 100 GB or more | $600 to 1,200 |
+| Redis | $300 to 800 |
+| API servers | $150 to 400 |
+
+## Measured results
+- Cost per 1,000 kept facts: [from samples]
+- Precision, recall, planted errors caught: [from evaluate]
+- Fetch p50 and p99: [from loadtest, with where it ran]
+- Model comparison and my choice: [from benchmark]
+
+## What does not work yet
+- Ambiguous names resolve to one page.
+- "In films" wording once attached fiction framing to things from comics or adverts.
+- Synonyms such as cow and cattle are not handled.
+- Reruns vary a lot in how many facts are kept.
+- Queued topics are not generated automatically.
+- Fetches took 150 ms or more from my laptop to the Singapore database.
