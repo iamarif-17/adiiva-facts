@@ -43,11 +43,17 @@ flowchart LR
 
 ## Measured results
 - Cost per 1,000 kept facts: [from samples]
-- Precision, recall, planted errors caught: [from evaluate]
 - Fetch p50 and p99: [from loadtest, with where it ran]
 - Model comparison and my choice: [from benchmark]
 
+- Precision: 98% (56/57, 10 topics, referee gpt-oss-120b) and 90% (37/41, 8 topics, referee gemini-3.6-flash). 98% is likely optimistic.
+- Recall: 53% (56/106) of generated candidates the gpt-oss-120b referee considered good.
+- Planted errors: the judge caught 50/57 (88%).
+- Models as generator, referee gpt-oss-120b: gemini-3.5-flash-lite 50/52 passed, 1 false, 5.6 s, about $0.19 per 1,000 passing (5 topics). gpt-oss-20b 55/63 passed, 8 false, 3.3 s, about $0.03 (4 topics, godzilla request failed). Generation cost only.
+- Choice: gemini-3.5-flash-lite, because false facts matter most for children.
+
 ## What does not work yet
+- The judge rejects many facts the referee accepts (recall 53%).
 - Ambiguous names resolve to one page.
 - "In films" wording once attached fiction framing to things from comics or adverts.
 - Synonyms such as cow and cattle are not handled.
