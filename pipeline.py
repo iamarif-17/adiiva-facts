@@ -55,13 +55,16 @@ def wiki_source(topic):
 
 def call(**kw):
     import time, openai
+    c = client
+    if "/" in kw["model"]:
+        c = OpenAI(api_key=os.environ["GROQ_API_KEY"], base_url="https://api.groq.com/openai/v1", max_retries=6)
     for wait in (10, 30, 60, 120):
         try:
-            return client.chat.completions.create(**kw)
+            return c.chat.completions.create(**kw)
         except (openai.InternalServerError, openai.RateLimitError):
             print("model busy, retrying in", wait, "s", file=sys.stderr)
             time.sleep(wait)
-    return client.chat.completions.create(**kw)
+    return c.chat.completions.create(**kw)
 
 def ask(model, prompt, usage):
     r = call(model=model, temperature=0, reasoning_effort="low",

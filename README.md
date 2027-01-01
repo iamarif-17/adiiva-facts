@@ -1,5 +1,7 @@
 # adiiva-facts
 
+Live: https://adiiva-facts-mep9.onrender.com/docs
+
 Type a topic, get short fun facts for readers aged 6 to 12, each with its evidence and cost.
 
 ## How it works
@@ -47,7 +49,7 @@ Interactive docs are at `/docs`.
 
 ## Known limits
 
-- No age bands or safety levels yet, so those filters have no real effect.
+- Age bands and caution flags are set by the model and have not been evaluated.
 - Duplicates are caught by wording, not meaning.
 - Synonyms (cow and cattle) are not handled.
 - An ambiguous name such as Mercury resolves to one page.
@@ -55,7 +57,7 @@ Interactive docs are at `/docs`.
 - Reruns vary a lot in how many facts they keep.
 - The cheap judge lets some hard words through.
 - `/generate` has no rate limit.
-- Precision, recall, load test and model benchmark are not finished.
+- Results and their limits are in DESIGN.md.
 
 ## AI assistants
 
