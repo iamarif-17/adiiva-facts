@@ -52,6 +52,9 @@ flowchart LR
 - Models as generator, referee gpt-oss-120b: gemini-3.5-flash-lite 50/52 passed, 1 false, 5.6 s, about $0.19 per 1,000 passing (5 topics). gpt-oss-20b 55/63 passed, 8 false, 3.3 s, about $0.03 (4 topics, godzilla request failed). Generation cost only.
 - Choice: gemini-3.5-flash-lite, because false facts matter most for children.
 
+- Where the money goes (a separate run, 46 facts, $0.0249): generator 55%, judge 45%. Output tokens are about 73% of the total.
+- Load test method: tools.py sends GET /facts from my laptop with a new reader each time; times come from the Server-Timing header.
+
 ## What does not work yet
 - The judge rejects many facts the referee accepts (recall 53%).
 - Ambiguous names resolve to one page.
