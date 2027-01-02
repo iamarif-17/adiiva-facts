@@ -66,3 +66,4 @@ flowchart LR
 - Tried new framing rules for fiction and religion: a rerun kept 40 facts instead of 57 at $0.684 per 1,000, so I reverted them.
 - Live test on "tigers": only 2 candidates, and the judge passed "grows very big", which the quoted evidence does not support.
 - Added a rule for extinct species after the measurements above; its effect has not been measured.
+- Added a database connection check after the load test, to stop errors after idle periods; latency was not re-measured.

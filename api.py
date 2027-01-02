@@ -4,7 +4,7 @@ from fastapi import FastAPI, Header, HTTPException, Request
 from psycopg_pool import ConnectionPool
 from catalogue import norm
 
-pool = ConnectionPool(os.environ["DATABASE_URL"], min_size=2, max_size=10, open=True, kwargs={"autocommit": True})
+pool = ConnectionPool(os.environ["DATABASE_URL"], min_size=2, max_size=10, open=True, check=ConnectionPool.check_connection, kwargs={"autocommit": True})
 app = FastAPI(title="Fun facts catalogue")
 
 @app.middleware("http")
