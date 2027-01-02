@@ -59,7 +59,7 @@ flowchart LR
 - The judge rejects many facts the referee accepts (recall 53%).
 - Ambiguous names resolve to one page.
 - "In films" wording once attached fiction framing to things from comics or adverts.
-- Synonyms such as cow and cattle are not handled.
+- Synonyms come from Wikipedia redirects (run aliases.py after adding topics). Some are only related words.
 - Reruns vary a lot in how many facts are kept.
 - Queued topics are not generated automatically.
 - Fetches took 150 ms or more from my laptop to the Singapore database.

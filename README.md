@@ -51,7 +51,7 @@ Interactive docs are at `/docs`.
 
 - Age bands and caution flags are set by the model and have not been evaluated.
 - Duplicates are caught by wording, not meaning.
-- Synonyms (cow and cattle) are not handled.
+- Synonyms come from Wikipedia redirects (run aliases.py after adding topics). Some are only related words.
 - An ambiguous name such as Mercury resolves to one page.
 - A queued unknown topic is not generated automatically.
 - Reruns vary a lot in how many facts they keep.
